@@ -2,7 +2,7 @@
 // internet) e funciona até sem rede. Cada pedido responde com a cópia guardada e, por trás, busca a versão nova para a
 // próxima vez. Só guarda os arquivos do próprio app — os dados (tarefas, notas) ficam no navegador, não aqui.
 // Mudou algum arquivo do app? Suba a VERSAO: o celular troca a cópia guardada inteira na próxima abertura.
-const VERSAO = "prosa-2026-11-19";
+const VERSAO = "prosa-2026-12-28";
 const ARQUIVOS = ["./", "index.html", "css/style.css", "js/prosa.js", "icone.svg", "icone-192.png", "icone-512.png",
   "icone-512-maskable.png", "manifest.webmanifest"];
 

@@ -44,10 +44,12 @@ body { margin: 0; background: var(--fundo); color: var(--texto); font-family: va
 .icone { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 input, select, textarea, button { font: inherit; font-size: 1rem; color: inherit; }   /* 16 px: o iPhone não aproxima a tela */
 button { cursor: pointer; }
+button, a, summary { touch-action: manipulation; }   /* tocar depressa duas vezes não aproxima a tela */
 button:disabled { cursor: not-allowed; opacity: .5; }
 
 /* ------------------------------------------------------------ topo: os atalhos (presos no alto) */
-.topo { position: sticky; top: 0; z-index: 20; padding-top: env(safe-area-inset-top); background: var(--painel);
+.topo { position: sticky; top: 0; z-index: 20; background: var(--painel);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);   /* fora do recorte da câmera */
   border-bottom: 1px solid var(--borda); }
 .barra { display: flex; align-items: center; gap: 6px; max-width: 980px; margin: 0 auto; padding: 6px 8px; }
 .marca { display: flex; flex: none; align-items: center; gap: 6px; font-size: 1.2rem; font-weight: 800; letter-spacing: -.02em; }
@@ -57,7 +59,6 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .atalhos a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
   min-width: 0; min-height: 52px; padding: 4px 2px; border-radius: 12px; color: var(--suave); font-size: .74rem; font-weight: 650;
   text-decoration: none; -webkit-tap-highlight-color: transparent; }
-.atalhos a:hover { background: var(--clara); color: var(--texto); }
 .atalhos a[aria-current="page"] { background: var(--acento-clara); color: var(--acento-forte); }
 .atalhos .icone { width: 22px; height: 22px; }
 .atalhos .rotulo { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -67,10 +68,10 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 body.escuro .contador.alerta { color: #2a0f0f; }
 .tema { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border: 1px solid var(--borda); border-radius: 12px;
   background: var(--painel); color: var(--texto); }
-.tema:hover { background: var(--clara); }
 
 /* ------------------------------------------------------------ partes (uma por vez) */
-.conteudo { max-width: 760px; margin: 0 auto; padding: 16px 12px 96px; outline: none; }
+.conteudo { max-width: 760px; margin: 0 auto; outline: none;
+  padding: 16px max(12px, env(safe-area-inset-right)) 96px max(12px, env(safe-area-inset-left)); }
 .painel { display: none; }
 body[data-aba="tarefas"] #painel-tarefas, body[data-aba="notas"] #painel-notas,
 body[data-aba="calculadora"] #painel-calculadora, body[data-aba="chat"] #painel-chat { display: block; }
@@ -96,9 +97,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--acento); outline
 .campo input, .campo select { color: var(--texto); font-weight: 400; }
 .botao { min-height: 44px; padding: 9px 16px; border: 0; border-radius: 10px; font-weight: 700; }
 .botao.principal { background: var(--acento); color: var(--sobre); }
-.botao.principal:hover { background: var(--acento-forte); }
 .botao.neutro { min-height: 40px; padding: 6px 12px; background: var(--clara); color: var(--texto); font-weight: 650; font-size: .92rem; }
-.botao.neutro:hover:not(:disabled) { background: var(--acento-clara); }
 .dica { margin: 8px 0 0; color: var(--suave); font-size: .85rem; }
 .dica:empty { display: none; }
 code { padding: 1px 6px; border-radius: 5px; background: var(--clara); font-family: var(--mono); font-size: .85em; }
@@ -149,16 +148,13 @@ body.escuro .etiqueta.atrasada { color: #2a0f0f; }
 .acoes { display: flex; }
 .icone-botao { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 9px; background: none;
   color: var(--suave); }
-.icone-botao:hover { background: var(--clara); color: var(--texto); }
 .icone-botao.com-nota { color: var(--t); }
-.icone-botao.apagar:hover { color: var(--alta); background: var(--alta-fundo); }
 .anotacao { margin-top: 8px; resize: vertical; font-size: .95rem; border-style: dashed; }
 .vazio { padding: 22px 12px; text-align: center; color: var(--suave); }
 
 /* ------------------------------------------------------------ notas */
 .formatar { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
 .formatar button { min-width: 40px; min-height: 40px; padding: 4px 10px; border: 1px solid var(--borda); border-radius: 8px; background: var(--painel); }
-.formatar button:hover { background: var(--acento-clara); }
 .area-notas { min-height: 50vh; padding: 14px; border: 1px solid var(--borda-forte); border-radius: 12px; background: var(--fundo);
   line-height: 1.6; overflow-wrap: anywhere; outline: none; }
 .area-notas:focus { border-color: var(--acento); }
@@ -177,15 +173,13 @@ body.escuro .etiqueta.atrasada { color: #2a0f0f; }
 #calc-resultado { display: block; font-size: 2.5rem; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.15; overflow-wrap: anywhere; }
 .teclas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .teclas.cientifica { grid-template-columns: repeat(5, 1fr); gap: 6px; }
-.teclas button { min-height: 56px; border: 0; border-radius: 14px; background: var(--tecla); color: var(--texto); font-size: 1.35rem;
-  touch-action: manipulation; }
-.teclas button:hover { background: var(--tecla-forte); }
+.teclas button { min-height: 56px; border: 0; border-radius: 14px; background: var(--tecla); color: var(--texto); font-size: 1.35rem; }
 .teclas button:active { transform: scale(.97); }
 .teclas .op { background: var(--tecla-op); font-size: 1.5rem; }
 .teclas .func { background: var(--tecla-forte); }
 .teclas .sci { font-size: 1.02rem; }
 .teclas.cientifica button { min-height: 50px; }
-.teclas .igual, .teclas .igual:hover { background: var(--acento); color: var(--sobre); font-weight: 800; }
+.teclas .igual { background: var(--acento); color: var(--sobre); font-weight: 800; }
 .teclas .largo { grid-column: span 2; }
 .teclas .inteiro { grid-column: 1 / -1; }
 .historico { margin-top: 12px; padding: 2px 12px; border: 1px solid var(--borda); border-radius: 12px; background: var(--painel); }
@@ -193,7 +187,6 @@ body.escuro .etiqueta.atrasada { color: #2a0f0f; }
 .historico ul { list-style: none; margin: 0; padding: 0; }
 .historico li button { display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 42px; padding: 8px 4px; border: 0;
   border-bottom: 1px solid var(--borda); background: none; text-align: left; }
-.historico li button:hover { background: var(--clara); }
 .historico .expr { color: var(--suave); overflow-wrap: anywhere; }
 .historico .res { color: var(--acento-forte); font-weight: 750; }
 .historico .botao { margin: 10px 0; }
@@ -227,6 +220,21 @@ body.escuro .etiqueta.atrasada { color: #2a0f0f; }
 .aviso span { overflow-wrap: anywhere; }
 .aviso button { flex: none; min-height: 38px; padding: 6px 12px; border: 0; border-radius: 9px; background: var(--fundo); color: var(--texto);
   font-weight: 750; }
+
+/* ------------------------------------------------------------ mouse por cima */
+/* Só com mouse: no toque, a cor ficaria presa no botão até tocar em outro lugar. */
+@media (hover: hover) and (pointer: fine) {
+  .atalhos a:not([aria-current="page"]):hover { background: var(--clara); color: var(--texto); }
+  .tema:hover { background: var(--clara); }
+  .botao.principal:hover { background: var(--acento-forte); }
+  .botao.neutro:hover:not(:disabled) { background: var(--acento-clara); }
+  .icone-botao:hover { background: var(--clara); color: var(--texto); }
+  .icone-botao.com-nota:hover { color: var(--t); }
+  .icone-botao.apagar:hover { color: var(--alta); background: var(--alta-fundo); }
+  .formatar button:hover { background: var(--acento-clara); }
+  .teclas button:not(.igual):hover { background: var(--tecla-forte); }
+  .historico li button:hover { background: var(--clara); }
+}
 
 /* ------------------------------------------------------------ telas maiores */
 @media (min-width: 600px) {
